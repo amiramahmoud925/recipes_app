@@ -9,6 +9,8 @@ import '../Widgets/icon-button.dart';
 import '../Widgets/meal_model.dart';
 import 'package:recipes_app/Views/cooking_instructions_screen.dart';
 
+import '../l10n/app_localizations.dart';
+
 
 class RecipeDetailsScreen extends StatefulWidget {
   final Meal meal;
@@ -51,7 +53,7 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
                       ),
                     );
                 },
-                child: const Text( "Start Cooking",
+                child:  Text( AppLocalizations.of(context)!.startCooking,
                   style: TextStyle(color: Colors.white,
                       fontSize: 18), ), ), ),
             const SizedBox(width: 12),
@@ -169,7 +171,7 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
                       color: Colors.orange[50],
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text('4.0% Business',
+                    child: Text(AppLocalizations.of(context)!.business,
                       style: TextStyle(fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: Colors.orange[700],
@@ -182,14 +184,14 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
                      Column(
                        crossAxisAlignment: CrossAxisAlignment.start,
                        children: [
-                         Text("Infredients",
+                         Text(AppLocalizations.of(context)!.ingredients,
                            style: TextStyle(
                              color: Colors.black, fontSize: 20,
                              fontWeight: FontWeight.bold,
                            ),
                          ),
                          const SizedBox(height: 5),
-                         const Text("How many servings?",
+                          Text(AppLocalizations.of(context)!.howManyServings,
                            style: TextStyle(color: Colors.grey, fontSize: 14),
                          ),
                        ],

@@ -8,6 +8,8 @@ import 'package:recipes_app/Views/view_all_items.dart';
 import 'package:recipes_app/Widgets/icon-button.dart';
 import 'package:recipes_app/Widgets/home-banner.dart';
 
+import '../l10n/app_localizations.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -32,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
         recipes = data["meals"] ?? [];
       });
     } else {
-      throw Exception("Failed to load recipes");
+      throw Exception(AppLocalizations.of(context)!.failedToLoad);
     }
   }
 
@@ -56,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Row(
                       children: [
-                        Text("What are you \n cooking today?", style: const TextStyle(
+                        Text(AppLocalizations.of(context)!.whatCooking, style: const TextStyle(
                             fontWeight: FontWeight.bold, fontSize: 32,
                             height: 1,
                           ),
@@ -78,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         filled: true,
                         fillColor: Colors.white,
                         prefixIcon: const Icon(Icons.search),
-                        hintText: "Search my recipes",
+                        hintText: AppLocalizations.of(context)!.searchRecipes,
                         hintStyle: const TextStyle(color: Colors.grey),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide.none,
@@ -112,8 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     // ---------------- RECIPES ----------------
                     Row(
                       children: [
-                        const Text(
-                          "Quick & Easy",
+                         Text(AppLocalizations.of(context)!.quickEasy,
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                         ),
                         const Spacer(),
@@ -123,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 builder: (context)=> ViewAllItems())
                             );
                           },
-                          child: Text("View all", style: TextStyle(
+                          child: Text(AppLocalizations.of(context)!.viewAll, style: TextStyle(
                               fontWeight: FontWeight.w600,
                               color: kBannarColor,
                             ),
@@ -229,15 +230,15 @@ class _HomeScreenState extends State<HomeScreen> {
       stream: CategoriesItems.snapshots(),
       builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
         if (snapshot.hasError) {
-          return const Text("Something went wrong");
+          return  Text(AppLocalizations.of(context)!.somethingWrong);
         }
 
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return  Center(child: CircularProgressIndicator());
         }
 
         if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-          return const Text("No categories found");
+          return  Text(AppLocalizations.of(context)!.noCategories);
         }
 
         return SingleChildScrollView(

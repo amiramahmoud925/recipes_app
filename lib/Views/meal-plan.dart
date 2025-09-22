@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../Core/Utils/constant.dart';
+import '../l10n/app_localizations.dart';
 
 class MealPlan extends StatefulWidget {
   const MealPlan({super.key});
@@ -67,7 +68,7 @@ class _MealPlanState extends State<MealPlan> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Meal Plan"),
+        title:  Text(AppLocalizations.of(context)!.mealPlan),
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.white,
@@ -146,14 +147,12 @@ class _MealPlanState extends State<MealPlan> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                Text(
-                  "Meals for ${fullWeekDayName(selectedDay)}",
+                Text(AppLocalizations.of(context)!.mealsFor(fullWeekDayName(selectedDay , context)),
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const Spacer(),
-                Text(
-                  "${todayMeals.length} items",
+                Text(AppLocalizations.of(context)!.items(todayMeals.length),
                   style: TextStyle(color: Colors.grey.shade600),
                 )
               ],
@@ -169,16 +168,15 @@ class _MealPlanState extends State<MealPlan> {
                 children: [
                   Icon(Icons.restaurant_menu,
                       size: 56, color: Colors.grey.shade400),
-                  const SizedBox(height: 12),
-                  Text(
-                    "No meals planned for this day",
+                   SizedBox(height: 12),
+                  Text(AppLocalizations.of(context)!.noMeals,
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton.icon(
                     onPressed: () => _openAddMealSheet(context),
                     icon: const Icon(Icons.add , color: kprimaryColor),
-                    label: const Text("Add Meal" , style: TextStyle(
+                    label:  Text(AppLocalizations.of(context)!.addMeal , style: TextStyle(
                       color: kprimaryColor
                     ),),
 
@@ -210,7 +208,7 @@ class _MealPlanState extends State<MealPlan> {
       // Floating add button
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openAddMealSheet(context),
-        label: const Text("Add" ,style: TextStyle(
+        label:  Text("Add" ,style: TextStyle(
           color: Colors.white
         ), ),
         icon: const Icon(Icons.add , color: Colors.white,),
@@ -228,17 +226,25 @@ class _MealPlanState extends State<MealPlan> {
     return "${date.day}/${date.month}";
   }
 
-  String fullWeekDayName(int index) {
-    const full = [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ];
-    return full[index];
+  String fullWeekDayName(int index, BuildContext context) {
+    switch (index) {
+      case 0:
+        return AppLocalizations.of(context)!.sunday;
+      case 1:
+        return AppLocalizations.of(context)!.monday;
+      case 2:
+        return AppLocalizations.of(context)!.tuesday;
+      case 3:
+        return AppLocalizations.of(context)!.wednesday;
+      case 4:
+        return AppLocalizations.of(context)!.thursday;
+      case 5:
+        return AppLocalizations.of(context)!.friday;
+      case 6:
+        return AppLocalizations.of(context)!.saturday;
+      default:
+        return "";
+    }
   }
 
   void _openAddMealSheet(BuildContext context) {
@@ -250,7 +256,7 @@ class _MealPlanState extends State<MealPlan> {
       builder: (ctx) {
         String title = "";
         String time = "";
-        String type = "Breakfast";
+        String type = AppLocalizations.of(context)!.breakfast;
 
         return Padding(
           padding: EdgeInsets.only(
@@ -266,7 +272,7 @@ class _MealPlanState extends State<MealPlan> {
                     borderRadius: BorderRadius.circular(6)),
               ),
               const SizedBox(height: 12),
-              const Text("Add Meal", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+               Text(AppLocalizations.of(context)!.addMeal, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               TextField(
                 decoration:  InputDecoration(
@@ -316,11 +322,11 @@ class _MealPlanState extends State<MealPlan> {
                   const SizedBox(width: 8),
                   DropdownButton<String>(
                     value: type,
-                    items: const [
-                      DropdownMenuItem(value: "Breakfast", child: Text("Breakfast")),
-                      DropdownMenuItem(value: "Lunch", child: Text("Lunch")),
-                      DropdownMenuItem(value: "Dinner", child: Text("Dinner")),
-                      DropdownMenuItem(value: "Snack", child: Text("Snack")),
+                    items:  [
+                      DropdownMenuItem(value: AppLocalizations.of(context)!.breakfast, child: Text("Breakfast")),
+                      DropdownMenuItem(value: AppLocalizations.of(context)!.lunch, child: Text("Lunch")),
+                      DropdownMenuItem(value: AppLocalizations.of(context)!.dinner, child: Text("Dinner")),
+                      DropdownMenuItem(value: AppLocalizations.of(context)!.snack, child: Text("Snack")),
                     ],
                     onChanged: (v) {
                       if (v != null) {
@@ -337,10 +343,10 @@ class _MealPlanState extends State<MealPlan> {
                   // NOTE: UI-only demo: in a real app you'd add to provider/state and refresh.
                   Navigator.of(ctx).pop();
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Meal added (demo)")),
+                     SnackBar(content: Text("Meal added (demo)")),
                   );
                 },
-                child: const Text("Save" , style: TextStyle(
+                child:  Text(AppLocalizations.of(context)!.save, style: TextStyle(
                   color: kprimaryColor,
                 ),),
               ),

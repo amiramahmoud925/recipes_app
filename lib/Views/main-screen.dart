@@ -5,6 +5,8 @@ import 'package:recipes_app/Views/home-screen.dart';
 import 'package:recipes_app/Views/meal-plan.dart';
 import 'package:recipes_app/Views/setting-screen.dart';
 
+import '../l10n/app_localizations.dart';
+
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -16,45 +18,52 @@ class _MainScreenState extends State<MainScreen> {
   int _selectindex = 0;
 
   final List<Widget> pages = [
-    HomeScreen(),
-    FavoriteScreen(),
-    MealPlan(),
-    Setting(),
+    const HomeScreen(),
+    const FavoriteScreen(),
+    const MealPlan(),
+    const Setting(),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      // Scaffold background will auto switch in dark mode
+      backgroundColor: theme.scaffoldBackgroundColor,
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectindex,
         onTap: (value) {
           setState(() {
-            _selectindex = value; 
+            _selectindex = value;
           });
         },
         type: BottomNavigationBarType.fixed, // to show icon and label
-        backgroundColor: Colors.white,
+
+        // ✅ use theme colors instead of hardcoding
+        backgroundColor: theme.bottomNavigationBarTheme.backgroundColor ?? theme.colorScheme.surface,
         elevation: 0,
-        unselectedItemColor: Colors.grey,
+        unselectedItemColor: theme.unselectedWidgetColor,
         selectedItemColor: kBannarColor,
         iconSize: 28,
-        items: const [
+
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home),
+            label: AppLocalizations.of(context)!.home,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Favorite',
+            icon: const Icon(Icons.favorite),
+            label: AppLocalizations.of(context)!.favorite,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.edit_calendar_sharp),
-            label: 'Meal Plan',
+            icon: const Icon(Icons.edit_calendar_sharp),
+            label: AppLocalizations.of(context)!.mealPlan,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Setting',
+            icon: const Icon(Icons.settings),
+            label: AppLocalizations.of(context)!.setting,
           ),
         ],
       ),
@@ -62,3 +71,4 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
+

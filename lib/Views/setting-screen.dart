@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:recipes_app/Auth/login.dart';
 import 'package:recipes_app/Views/language.dart';
 import 'package:recipes_app/Views/user_profile_tile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import '../Provider/theme_provider.dart';
 import '../l10n/app_localizations.dart';
-
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -15,7 +16,6 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
-  bool isDarkMode = false;
   bool notificationsEnabled = true;
   String _language = 'English';
 
@@ -29,7 +29,6 @@ class _SettingState extends State<Setting> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       notificationsEnabled = prefs.getBool('notifications') ?? true;
-      isDarkMode = prefs.getBool('darkMode') ?? false;
       _language = prefs.getString('language') == 'ar' ? 'Arabic' : 'English';
     });
   }
@@ -39,21 +38,18 @@ class _SettingState extends State<Setting> {
     await prefs.setBool('notifications', value);
   }
 
-  Future<void> _saveDarkModeSetting(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('darkMode', value);
-  }
-
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        title: Text(AppLocalizations.of(context)!.settingsTitle,
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        title: Text(
+          AppLocalizations.of(context)!.settingsTitle,
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -61,13 +57,13 @@ class _SettingState extends State<Setting> {
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
           child: Column(
             children: [
-              UserProfileTile(),
+              const UserProfileTile(),
               const Divider(),
 
               // Notifications
               SwitchListTile(
-                title:  Text(AppLocalizations.of(context)!.notifications),
-                subtitle:  Text(AppLocalizations.of(context)!.notificationsSubtitle),
+                title: Text(AppLocalizations.of(context)!.notifications),
+                subtitle: Text(AppLocalizations.of(context)!.notificationsSubtitle),
                 value: notificationsEnabled,
                 onChanged: (val) {
                   setState(() => notificationsEnabled = val);
@@ -77,14 +73,13 @@ class _SettingState extends State<Setting> {
               ),
               const Divider(),
 
-              // Dark Mode
+              // Dark Mode (Provider-based)
               SwitchListTile(
-                title:  Text(AppLocalizations.of(context)!.darkMode),
-                subtitle:  Text(AppLocalizations.of(context)!.darkModeSubtitle),
-                value: isDarkMode,
+                title: Text(AppLocalizations.of(context)!.darkMode),
+                subtitle: Text(AppLocalizations.of(context)!.darkModeSubtitle),
+                value: themeProvider.isDarkMode,
                 onChanged: (val) {
-                  setState(() => isDarkMode = val);
-                  _saveDarkModeSetting(val);
+                  themeProvider.toggleTheme(val); 
                 },
                 secondary: const Icon(Icons.dark_mode),
               ),
@@ -93,7 +88,7 @@ class _SettingState extends State<Setting> {
               // Language
               ListTile(
                 leading: const Icon(Icons.language),
-                title:  Text(AppLocalizations.of(context)!.language),
+                title: Text(AppLocalizations.of(context)!.language),
                 subtitle: Text(_language),
                 trailing: const Icon(Icons.arrow_forward_ios, size: 18),
                 onTap: () async {
@@ -108,15 +103,14 @@ class _SettingState extends State<Setting> {
                     });
                   }
                 },
-
               ),
               const Divider(),
 
               // About
               ListTile(
                 leading: const Icon(Icons.info_outline),
-                title:  Text(AppLocalizations.of(context)!.aboutApp),
-                subtitle:  Text(AppLocalizations.of(context)!.appVersion),
+                title: Text(AppLocalizations.of(context)!.aboutApp),
+                subtitle: Text(AppLocalizations.of(context)!.appVersion),
                 onTap: () {
                   showAboutDialog(
                     context: context,
@@ -138,17 +132,19 @@ class _SettingState extends State<Setting> {
                   showDialog(
                     context: context,
                     builder: (context) => AlertDialog(
-                      title:  Text(AppLocalizations.of(context)!.confirmLogout),
+                      title: Text(AppLocalizations.of(context)!.confirmLogout),
                       content: Text(AppLocalizations.of(context)!.logoutMessage),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context),
-                          child:  Text(AppLocalizations.of(context)!.cancel, style: TextStyle(color: Colors.black)),
+                          child: Text(
+                            AppLocalizations.of(context)!.cancel,
+                            style: const TextStyle(color: Colors.black),
+                          ),
                         ),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                           onPressed: () async {
-                            // Clear user data from SharedPreferences
                             final prefs = await SharedPreferences.getInstance();
                             await prefs.remove('fullName');
                             await prefs.remove('email');
@@ -156,10 +152,13 @@ class _SettingState extends State<Setting> {
 
                             Navigator.pushReplacement(
                               context,
-                              MaterialPageRoute(builder: (context) => LoginScreen()),
+                              MaterialPageRoute(builder: (context) => const LoginScreen()),
                             );
                           },
-                          child: Text(AppLocalizations.of(context)!.logout, style: TextStyle(color: Colors.white)),
+                          child: Text(
+                            AppLocalizations.of(context)!.logout,
+                            style: const TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),
@@ -167,12 +166,10 @@ class _SettingState extends State<Setting> {
                 },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children:[
+                  children:  [
                     Icon(Icons.logout, color: Colors.white, size: 25),
                     SizedBox(width: 5),
-                    Text(AppLocalizations.of(context)!.logout,
-                      style: TextStyle(fontSize: 20, color: Colors.white),
-                    ),
+                    Text(AppLocalizations.of(context)!.logout, style: TextStyle(fontSize: 20, color: Colors.white)),
                   ],
                 ),
               )

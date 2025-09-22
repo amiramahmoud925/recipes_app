@@ -259,4 +259,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try Again';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get mealPlan => 'Meal Plan';
+
+  @override
+  String get setting => 'Setting';
+
+  @override
+  String mealsFor(Object day) {
+    return 'Meals for $day';
+  }
+
+  @override
+  String items(Object count) {
+    return '$count items';
+  }
+
+  @override
+  String get noMeals => 'No meals planned for this day';
+
+  @override
+  String get addMeal => 'Add Meal';
+
+  @override
+  String get type => 'Type';
+
+  @override
+  String get breakfast => 'Breakfast';
+
+  @override
+  String get lunch => 'Lunch';
+
+  @override
+  String get dinner => 'Dinner';
+
+  @override
+  String get snack => 'Snack';
+
+  @override
+  String get startCooking => 'Start Cooking';
+
+  @override
+  String get ingredients => 'Ingredients';
+
+  @override
+  String get howManyServings => 'How many servings?';
+
+  @override
+  String get business => '4.0% Business';
+
+  @override
+  String get whatCooking => 'What are you \n cooking today?';
+
+  @override
+  String get searchRecipes => 'Search my recipes';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get somethingWrong => 'Something went wrong';
+
+  @override
+  String get noCategories => 'No categories found';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get tuesday => 'Tuesday';
+
+  @override
+  String get wednesday => 'Wednesday';
+
+  @override
+  String get thursday => 'Thursday';
+
+  @override
+  String get friday => 'Friday';
+
+  @override
+  String get saturday => 'Saturday';
 }

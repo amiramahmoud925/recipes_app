@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../Core/Utils/constant.dart';
+import '../Provider/theme_provider.dart';
 import '../Widgets/meal_model.dart';
 import '../l10n/app_localizations.dart';
 
@@ -19,6 +21,8 @@ class CookingInstructionsScreen extends StatelessWidget {
       AppLocalizations.of(context)!.step6,
       AppLocalizations.of(context)!.step7,
     ];
+
+    final themeProvider = Provider.of<ThemeProvider>(context);
     return Scaffold(
       appBar: AppBar(
         title:  Text(AppLocalizations.of(context)!.cookingInstructions),

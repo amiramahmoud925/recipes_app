@@ -259,4 +259,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tryAgain => 'إعادة المحاولة';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get mealPlan => 'خطة الوجبات';
+
+  @override
+  String get setting => 'الإعدادات';
+
+  @override
+  String mealsFor(Object day) {
+    return 'الوجبات ليوم $day';
+  }
+
+  @override
+  String items(Object count) {
+    return '$count وجبة';
+  }
+
+  @override
+  String get noMeals => 'لا توجد وجبات مجدولة لهذا اليوم';
+
+  @override
+  String get addMeal => 'إضافة وجبة';
+
+  @override
+  String get type => 'النوع';
+
+  @override
+  String get breakfast => 'فطور';
+
+  @override
+  String get lunch => 'غداء';
+
+  @override
+  String get dinner => 'عشاء';
+
+  @override
+  String get snack => 'سناك';
+
+  @override
+  String get startCooking => 'ابدأ الطهي';
+
+  @override
+  String get ingredients => 'المكونات';
+
+  @override
+  String get howManyServings => 'كم عدد الحصص؟';
+
+  @override
+  String get business => '٤.٠٪ أعمال';
+
+  @override
+  String get whatCooking => 'ماذا ستطبخ اليوم؟';
+
+  @override
+  String get searchRecipes => 'ابحث في وصفاتي';
+
+  @override
+  String get categories => 'التصنيفات';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get somethingWrong => 'حدث خطأ ما';
+
+  @override
+  String get noCategories => 'لا توجد تصنيفات';
+
+  @override
+  String get sunday => 'الأحد';
+
+  @override
+  String get monday => 'الاثنين';
+
+  @override
+  String get tuesday => 'الثلاثاء';
+
+  @override
+  String get wednesday => 'الأربعاء';
+
+  @override
+  String get thursday => 'الخميس';
+
+  @override
+  String get friday => 'الجمعة';
+
+  @override
+  String get saturday => 'السبت';
 }

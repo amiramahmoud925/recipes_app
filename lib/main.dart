@@ -5,6 +5,7 @@ import 'package:recipes_app/Auth/forget_password.dart';
 import 'package:recipes_app/Auth/login.dart';
 import 'package:recipes_app/Provider/favorite_provider.dart';
 import 'package:recipes_app/Provider/quantity.dart';
+import 'package:recipes_app/Views/home-screen.dart';
 import 'package:recipes_app/Views/recipe_details_screen.dart';
 import 'package:recipes_app/Views/setting-screen.dart';
 import 'package:recipes_app/onboardingscreens.dart';
@@ -39,6 +40,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localeProvider = Provider.of<LocaleProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
 
     return MaterialApp(
       localizationsDelegates: const [
@@ -52,8 +54,15 @@ class MyApp extends StatelessWidget {
         Locale('ar'),
       ],
       locale: localeProvider.locale,
+      themeMode: themeProvider.themeMode,
+      theme: ThemeData(
+        brightness: Brightness.light,
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+      ),
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      home: SplashScreen(),
     );
   }
 }
